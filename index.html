@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Köyceğiz Proje Yönetim Sistemi</title>
+<style>
+:root{font-family:system-ui,Arial,sans-serif;color:#18304c;background:#f2f6fb}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#12466e,#247b8a);color:white;padding:32px 18px;text-align:center}header h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}header p{margin:0;opacity:.9}.wrap{max-width:1120px;margin:26px auto;padding:0 18px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat,.panel{background:white;border-radius:14px;padding:20px;box-shadow:0 3px 14px #173c5c12}.stat b{display:block;font-size:30px;margin-top:8px;color:#116c83}.panel{margin-top:20px}h2{margin:0 0 15px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input,select,button{font:inherit;border-radius:8px;padding:10px;border:1px solid #c9d6e3;width:100%}button{background:#145d80;color:white;border:0;cursor:pointer;font-weight:650;width:auto}button:hover{background:#0e4663}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;text-align:left;border-bottom:1px solid #e2eaf2}th{background:#eef5fa;white-space:nowrap}tr:hover td{background:#f8fbfd}.empty{text-align:center;color:#64748b;padding:30px}footer{text-align:center;color:#64748b;font-size:12px;padding:25px}@media print{header{background:white;color:black;padding:10px}.filters,.actions button,.notice,footer{display:none}.wrap{margin:0;max-width:none}.panel,.stat{box-shadow:none;border:1px solid #ddd}body{background:white}th,td{font-size:11px;padding:6px}}
+</style></head><body>
+<header><h1>Köyceğiz Proje Yönetim Sistemi</h1><p>İlçe Millî Eğitim Müdürlüğü | Proje Takip Paneli</p></header>
+<main class="wrap"><section class="stats"><div class="stat">Toplam Proje <b id="total">0</b></div><div class="stat">Katılımcı Okul <b id="schools">0</b></div><div class="stat">eTwinning <b id="etwinning">0</b></div><div class="stat">Erasmus+ <b id="erasmus">0</b></div></section>
+<section class="panel"><h2>Proje Kayıtları</h2><div class="filters"><div><label for="q">Proje veya okul ara</label><input id="q" placeholder="Arama yapın"></div><div><label for="program">Program</label><select id="program"><option value="">Tüm programlar</option></select></div><div><label for="year">Yıl</label><select id="year"><option value="">Tüm yıllar</option></select></div></div><div style="margin: 15px 0;">
+  <label for="csvDosya">Proje verilerini CSV dosyasından yükle</label>
+  <input
+    type="file"
+    id="csvDosya"
+    accept=".csv,text/csv"
+  >
+</div><div class="actions"><span id="count">0 kayıt</span><button id="pdf" type="button">PDF olarak kaydet / Yazdır</button></div><div class="tablewrap"><table><thead><tr><th>Program</th><th>Okul</th><th>Yıl</th><th>Proje</th><th>Koordinatör</th><th>Durum</th></tr></thead><tbody id="rows"></tbody></table></div><p class="notice" style="color:#64748b;font-size:13px">Bu ilk sürümde kayıtlar yalnızca dosyanın içindeki yayın verilerinden okunur. Gerçek kişi bilgilerini yayımlamadan önce paylaşım iznini kontrol edin.</p></section></main><footer>Köyceğiz Proje Yönetim Sistemi • Bilgilendirme amaçlı görüntüleme paneli</footer>
+<script>
+// YAYINLANACAK PROJELERİ BURAYA EKLEYİN. Örnek kayıt biçimi:
+// {program:'eTwinning', okul:'Örnek Okul', yil:'2026', proje:'Örnek Proje', koordinator:'', durum:'Devam ediyor'},
+let projeler = [
+  {
+    program: "eTwinning",
+    okul: "Örnek Okul",
+    yil: "2026",
+    proje: "Örnek Uluslararası Proje",
+    koordinator: "",
+    durum: "Devam Ediyor"
+  }
+];
+function csvSatirlariniOku(metin) {
+  const satirlar = [];
+  let satir = [];
+  let alan = "";
+  let tirnakIcinde = false;
+
+  metin = metin.replace(/^\uFEFF/, "");
+
+  for (let i = 0; i < metin.length; i++) {
+    const karakter = metin[i];
+
+    if (karakter === '"') {
+      if (tirnakIcinde && metin[i + 1] === '"') {
+        alan += '"';
+        i++;
+      } else {
+        tirnakIcinde = !tirnakIcinde;
+      }
+    } else if (karakter === "," && !tirnakIcinde) {
+      satir.push(alan);
+      alan = "";
+    } else if (
+      (karakter === "\n" || karakter === "\r") &&
+      !tirnakIcinde
+    ) {
+      satir.push(alan);
+      if (satir.some(deger => deger.trim() !== "")) {
+        satirlar.push(satir);
+      }
+      satir = [];
+      alan = "";
+      if (karakter === "\r" && metin[i + 1] === "\n") i++;
+    } else {
+      alan += karakter;
+    }
+  }
+
+  if (tirnakIcinde) {
+    throw new Error("CSV dosyasında kapanmamış tırnak var.");
+  }
+
+  satir.push(alan);
+  if (satir.some(deger => deger.trim() !== "")) {
+    satirlar.push(satir);
+  }
+
+  return satirlar;
+}
+
+function csvProjeleriniOku(metin) {
+  const satirlar = csvSatirlariniOku(metin);
+  const basliklar = [
+    "Program", "Okul", "Yil",
+    "Proje", "Koordinator", "Durum"
+  ];
+
+  if (!satirlar.length ||
+      basliklar.some((ad, i) => satirlar[0][i]?.trim() !== ad)) {
+    throw new Error("CSV sütun başlıkları beklenen biçimde değil.");
+  }
+
+  return satirlar.slice(1).map(s => ({
+    program: s[0] || "",
+    okul: s[1] || "",
+    yil: s[2] || "",
+    proje: s[3] || "",
+    koordinator: s[4] || "",
+    durum: s[5] || ""
+  }));
+}
+const $=id=>document.getElementById(id);
+function cell(tr,value){const td=document.createElement('td');td.textContent=String(value??'');tr.appendChild(td)}
+function filtreleriGuncelle() {
+  $('program').innerHTML =
+    '<option value="">Tüm programlar</option>';
+
+  $('year').innerHTML =
+    '<option value="">Tüm yıllar</option>';
+
+  options('program', projeler.map(x => x.program));
+  options('year', projeler.map(x => String(x.yil || '')));
+}
+function options(id,values){for(const value of [...new Set(values.filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'tr'))){const option=document.createElement('option');option.value=value;option.textContent=value;$(id).appendChild(option)}}
+options('program',projeler.map(x=>x.program));options('year',projeler.map(x=>String(x.yil||'')));
+function render(){const q=$('q').value.toLocaleLowerCase('tr').trim(),p=$('program').value,y=$('year').value;const filtered=projeler.filter(x=>(!p||x.program===p)&&(!y||String(x.yil)===y)&&(!q||[x.okul,x.proje,x.program,x.koordinator,x.durum].join(' ').toLocaleLowerCase('tr').includes(q)));$('total').textContent=projeler.length;$('schools').textContent=new Set(projeler.map(x=>x.okul).filter(Boolean)).size;$('etwinning').textContent=projeler.filter(x=>String(x.program).toLowerCase()==='etwinning').length;$('erasmus').textContent=projeler.filter(x=>String(x.program).toLowerCase().includes('erasmus')).length;$('count').textContent=filtered.length+' kayıt';const body=$('rows');body.replaceChildren();if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent=projeler.length?'Aramanıza uygun kayıt bulunamadı.':'Henüz yayımlanmış proje kaydı yok.';tr.appendChild(td);body.appendChild(tr)}else{filtered.forEach(x=>{const tr=document.createElement('tr');[x.program,x.okul,x.yil,x.proje,x.koordinator,x.durum].forEach(v=>cell(tr,v));body.appendChild(tr)})}}
+['q','program','year'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));$('pdf').addEventListener('click',()=>window.print());
+$('csvDosya').addEventListener('change', async function () {
+  const dosya = this.files[0];
+  if (!dosya) return;
+
+  try {
+    const metin = await dosya.text();
+    const yeniProjeler = csvProjeleriniOku(metin);
+
+    projeler = yeniProjeler;
+filtreleriGuncelle();
+
+    $('q').value = "";
+    $('program').value = "";
+    $('year').value = "";
+
+    render();
+
+    alert(yeniProjeler.length + " proje kaydı yüklendi.");
+  } catch (hata) {
+    alert("CSV okunamadı: " + hata.message);
+  }
+});
+render();
+</script></body></html>
