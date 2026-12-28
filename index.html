@@ -75,6 +75,27 @@ function csvSatirlariniOku(metin) {
   return satirlar;
 }
 
+async function otomatikCsvYukle() {
+  if (location.protocol === "file:") return;
+
+  try {
+    const cevap = await fetch("./projeler.csv", {
+      cache: "no-store"
+    });
+
+    if (!cevap.ok) {
+      throw new Error("CSV dosyası bulunamadı.");
+    }
+
+    const metin = await cevap.text();
+    projeler = csvProjeleriniOku(metin);
+
+    filtreleriGuncelle();
+    render();
+  } catch (hata) {
+    console.error("CSV yükleme hatası:", hata);
+  }
+}
 function csvProjeleriniOku(metin) {
   const satirlar = csvSatirlariniOku(metin);
   const basliklar = [
@@ -128,6 +149,7 @@ filtreleriGuncelle();
     $('year').value = "";
 
     render();
+otomatikCsvYukle();
 
     alert(yeniProjeler.length + " proje kaydı yüklendi.");
   } catch (hata) {
