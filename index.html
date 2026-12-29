@@ -1,152 +1,40 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Köyceğiz Proje Yönetim Sistemi</title>
+<html lang="tr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Köyceğiz | Ulusal ve Uluslararası Projeler</title>
 <style>
-:root{font-family:system-ui,Arial,sans-serif;color:#18304c;background:#f2f6fb}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#12466e,#247b8a);color:white;padding:32px 18px;text-align:center}header h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}header p{margin:0;opacity:.9}.wrap{max-width:1120px;margin:26px auto;padding:0 18px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat,.panel{background:white;border-radius:14px;padding:20px;box-shadow:0 3px 14px #173c5c12}.stat b{display:block;font-size:30px;margin-top:8px;color:#116c83}.panel{margin-top:20px}h2{margin:0 0 15px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input,select,button{font:inherit;border-radius:8px;padding:10px;border:1px solid #c9d6e3;width:100%}button{background:#145d80;color:white;border:0;cursor:pointer;font-weight:650;width:auto}button:hover{background:#0e4663}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;text-align:left;border-bottom:1px solid #e2eaf2}th{background:#eef5fa;white-space:nowrap}tr:hover td{background:#f8fbfd}.empty{text-align:center;color:#64748b;padding:30px}footer{text-align:center;color:#64748b;font-size:12px;padding:25px}@media print{header{background:white;color:black;padding:10px}.filters,.actions button,.notice,footer{display:none}.wrap{margin:0;max-width:none}.panel,.stat{box-shadow:none;border:1px solid #ddd}body{background:white}th,td{font-size:11px;padding:6px}}
+:root{font-family:system-ui,'Segoe UI',sans-serif;color:#21354b;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#133e62,#146c7e);color:#fff;padding:30px 22px}header .wrap{display:block}header h1{font-size:clamp(21px,3vw,31px);margin:0 0 6px}header p{margin:0;opacity:.88}.wrap{max-width:1180px;margin:auto}.main{padding:22px 16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}.card,.panel{background:#fff;border:1px solid #e4eaf1;border-radius:13px;box-shadow:0 3px 14px #0d304008}.card{padding:19px}.card span{font-size:13px;color:#566a7e}.card strong{display:block;font-size:30px;color:#146d85;margin-top:7px}.panel{padding:20px;margin-top:18px}h2{font-size:21px;margin:0 0 12px}h3{margin:0;font-size:18px}.muted{color:#607388;font-size:13px;line-height:1.6}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:15px 0}.field{flex:1;min-width:180px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}input,select,button{font:inherit;border-radius:8px;padding:10px 12px}input,select{border:1px solid #cad7e3;width:100%;background:#fff}button,.btn{border:0;background:#146180;color:white;cursor:pointer;font-weight:650}button.secondary{background:#eaf1f6;color:#174d67}button:hover{filter:brightness(.94)}.program{border:1px solid #e0e8ef;border-radius:11px;margin-top:14px;overflow:hidden}.program-head{background:#f4f8fb;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.program-head small{color:#64748b}.program-head .right{display:flex;gap:8px;align-items:center}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #e9edf3}th{background:#f9fbfd;color:#36536d;font-size:12px}td{overflow-wrap:anywhere}tr:last-child td{border-bottom:0}.noapply td{background:#ffebeb;color:#912c2c}.empty{padding:20px;color:#64748b;font-size:14px}.pill{display:inline-block;padding:4px 9px;border-radius:100px;background:#eaf3f8;color:#175b79;font-size:12px}.help{background:#f1f7fc;border-left:3px solid #2b88a7;padding:12px 15px;margin:14px 0;border-radius:5px}.hidden{display:none!important}footer{padding:25px 16px;text-align:center;color:#526579;font-size:13px}a{color:#0c6287}#status{font-size:13px;margin:10px 0}.tag{font-size:12px;background:#dceef3;color:#155d73;border-radius:6px;padding:4px 8px}@media(max-width:650px){header .wrap{align-items:flex-start}.panel{padding:13px}.program-head{align-items:start}button{font-size:13px}}@media print{header{background:white;color:black;padding:10px}.main{padding:0}.cards,.toolbar,.help,.admin,.program-head button,footer,#status{display:none!important}.panel,.program{box-shadow:none;border:0}.program{break-inside:avoid}.program-head{background:white;padding:8px 0}.program:not(.print-target){display:none}table{font-size:11px}th,td{padding:6px}body{background:white}}
 </style></head><body>
-<header><h1>Köyceğiz Proje Yönetim Sistemi</h1><p>İlçe Millî Eğitim Müdürlüğü | Proje Takip Paneli</p></header>
-<main class="wrap"><section class="stats"><div class="stat">Toplam Proje <b id="total">0</b></div><div class="stat">Katılımcı Okul <b id="schools">0</b></div><div class="stat">eTwinning <b id="etwinning">0</b></div><div class="stat">Erasmus+ <b id="erasmus">0</b></div></section>
-<section class="panel"><h2>Proje Kayıtları</h2><div class="filters"><div><label for="q">Proje veya okul ara</label><input id="q" placeholder="Arama yapın"></div><div><label for="program">Program</label><select id="program"><option value="">Tüm programlar</option></select></div><div><label for="year">Yıl</label><select id="year"><option value="">Tüm yıllar</option></select></div></div><div style="margin: 15px 0;">
-  <label for="csvDosya">Proje verilerini CSV dosyasından yükle</label>
-  <input
-    type="file"
-    id="csvDosya"
-    accept=".csv,text/csv"
-  >
-</div><div class="actions"><span id="count">0 kayıt</span><button id="pdf" type="button">PDF olarak kaydet / Yazdır</button></div><div class="tablewrap"><table><thead><tr><th>Program</th><th>Okul</th><th>Yıl</th><th>Proje</th><th>Koordinatör</th><th>Durum</th></tr></thead><tbody id="rows"></tbody></table></div><p class="notice" style="color:#64748b;font-size:13px">Bu ilk sürümde kayıtlar yalnızca dosyanın içindeki yayın verilerinden okunur. Gerçek kişi bilgilerini yayımlamadan önce paylaşım iznini kontrol edin.</p></section></main><footer>Köyceğiz Proje Yönetim Sistemi • Bilgilendirme amaçlı görüntüleme paneli</footer>
+<header><div class="wrap"><div><h1>Köyceğiz İlçe Millî Eğitim Müdürlüğü</h1><p>Ulusal ve Uluslararası Projeler Bilgilendirme Platformu</p></div></div></header>
+<main class="wrap main"><section class="cards" aria-label="Genel istatistikler"><div class="card"><span>Toplam kayıt</span><strong id="total">0</strong></div><div class="card"><span>Kurum sayısı</span><strong id="schools">0</strong></div><div class="card"><span>Program sayısı</span><strong>11</strong></div><div class="card"><span>Görüntülenen kayıt</span><strong id="visible">0</strong></div></section>
+<section class="panel"><h2>Proje ve program kayıtları</h2><p class="muted">Programlara göre okul başvuruları, proje sayıları, etiketler ve sonuçlar. Her programın raporu ayrı ayrı PDF olarak kaydedilebilir.</p><div class="toolbar"><div class="field"><label for="search">Okul veya proje ara</label><input id="search" placeholder="Okul, proje, kategori..."></div><div class="field"><label for="programFilter">Program</label><select id="programFilter"><option value="">Tüm programlar</option></select></div><div class="field"><label for="yearFilter">Yıl</label><select id="yearFilter"><option value="">Tüm yıllar</option></select></div><button id="reset" class="secondary">Filtreleri temizle</button></div><div id="status" role="status">Yayımlanmış veriler kontrol ediliyor...</div><div id="programs"></div></section>
+<section class="panel admin"><h2>Veri hazırlama ve yönetici rehberi</h2><div class="help"><strong>Yayın yetkisi:</strong> Bu siteyi herkes görüntüleyebilir. CSV veya Excel seçmek yalnızca bu tarayıcıda önizleme yapar, herkese açık verileri değiştirmez. Kalıcı güncellemeyi sadece GitHub deposuna yazma yetkisi olan hesap yapabilir. Bu bölüm bir yönetici girişi değildir.</div><div class="toolbar"><div class="field"><label for="file">CSV veya Excel dosyasıyla önizleme</label><input type="file" id="file" accept=".csv,.xlsx,.xls"></div><button id="template" class="secondary">Örnek CSV şablonunu indir</button><button id="allPdf" class="secondary">Tüm raporu PDF olarak kaydet</button></div><p class="muted">Google Sheets'te tabloyu düzenleyin ve CSV olarak indirin. Excel (.xlsx) dosyasını da önizleyebilirsiniz. Verilerin herkes için güncellenmesi için CSV dosyasını GitHub deposunda <code>projeler.csv</code> adıyla kaydedin. Excel dosyası okuma için internet bağlantısı gereklidir.</p></section></main>
+<footer>Bu platform Ebru EFE ÖZÇAM tarafından hazırlanmıştır. Tüm hakları saklıdır. © <span id="copyrightYear"></span><br>Kamusal bilgilendirme amacıyla hazırlanmıştır, ticari değildir.</footer>
 <script>
-// YAYINLANACAK PROJELERİ BURAYA EKLEYİN. Örnek kayıt biçimi:
-// {program:'eTwinning', okul:'Örnek Okul', yil:'2026', proje:'Örnek Proje', koordinator:'', durum:'Devam ediyor'},
-let projeler = [];
-function csvSatirlariniOku(metin) {
-  const satirlar = [];
-  let satir = [];
-  let alan = "";
-  let tirnakIcinde = false;
-
-  metin = metin.replace(/^\uFEFF/, "");
-
-  for (let i = 0; i < metin.length; i++) {
-    const karakter = metin[i];
-
-    if (karakter === '"') {
-      if (tirnakIcinde && metin[i + 1] === '"') {
-        alan += '"';
-        i++;
-      } else {
-        tirnakIcinde = !tirnakIcinde;
-      }
-    } else if (karakter === "," && !tirnakIcinde) {
-      satir.push(alan);
-      alan = "";
-    } else if (
-      (karakter === "\n" || karakter === "\r") &&
-      !tirnakIcinde
-    ) {
-      satir.push(alan);
-      if (satir.some(deger => deger.trim() !== "")) {
-        satirlar.push(satir);
-      }
-      satir = [];
-      alan = "";
-      if (karakter === "\r" && metin[i + 1] === "\n") i++;
-    } else {
-      alan += karakter;
-    }
-  }
-
-  if (tirnakIcinde) {
-    throw new Error("CSV dosyasında kapanmamış tırnak var.");
-  }
-
-  satir.push(alan);
-  if (satir.some(deger => deger.trim() !== "")) {
-    satirlar.push(satir);
-  }
-
-  return satirlar;
-}
-
-async function otomatikCsvYukle() {
-  if (location.protocol === "file:") return;
-
-  try {
-    const cevap = await fetch("./projeler.csv", {
-      cache: "no-store"
-    });
-
-    if (!cevap.ok) {
-      throw new Error("CSV dosyası bulunamadı.");
-    }
-
-    const metin = await cevap.text();
-    projeler = csvProjeleriniOku(metin);
-
-    filtreleriGuncelle();
-    render();
-  } catch (hata) {
-    console.error("CSV yükleme hatası:", hata);
-  }
-}
-function csvProjeleriniOku(metin) {
-  const satirlar = csvSatirlariniOku(metin);
-  const basliklar = [
-    "Program", "Okul", "Yil",
-    "Proje", "Koordinator", "Durum"
-  ];
-
-  if (!satirlar.length ||
-      basliklar.some((ad, i) => satirlar[0][i]?.trim() !== ad)) {
-    throw new Error("CSV sütun başlıkları beklenen biçimde değil.");
-  }
-
-  return satirlar.slice(1).map(s => ({
-    program: s[0] || "",
-    okul: s[1] || "",
-    yil: s[2] || "",
-    proje: s[3] || "",
-    koordinator: s[4] || "",
-    durum: s[5] || ""
-  }));
-}
-const $=id=>document.getElementById(id);
-function cell(tr,value){const td=document.createElement('td');td.textContent=String(value??'');tr.appendChild(td)}
-function filtreleriGuncelle() {
-  $('program').innerHTML =
-    '<option value="">Tüm programlar</option>';
-
-  $('year').innerHTML =
-    '<option value="">Tüm yıllar</option>';
-
-  options('program', projeler.map(x => x.program));
-  options('year', projeler.map(x => String(x.yil || '')));
-}
-function options(id,values){for(const value of [...new Set(values.filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'tr'))){const option=document.createElement('option');option.value=value;option.textContent=value;$(id).appendChild(option)}}
-options('program',projeler.map(x=>x.program));options('year',projeler.map(x=>String(x.yil||'')));
-function render(){const q=$('q').value.toLocaleLowerCase('tr').trim(),p=$('program').value,y=$('year').value;const filtered=projeler.filter(x=>(!p||x.program===p)&&(!y||String(x.yil)===y)&&(!q||[x.okul,x.proje,x.program,x.koordinator,x.durum].join(' ').toLocaleLowerCase('tr').includes(q)));$('total').textContent=projeler.length;$('schools').textContent=new Set(projeler.map(x=>x.okul).filter(Boolean)).size;$('etwinning').textContent=projeler.filter(x=>String(x.program).toLowerCase()==='etwinning').length;$('erasmus').textContent=projeler.filter(x=>String(x.program).toLowerCase().includes('erasmus')).length;$('count').textContent=filtered.length+' kayıt';const body=$('rows');body.replaceChildren();if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent=projeler.length?'Aramanıza uygun kayıt bulunamadı.':'Henüz yayımlanmış proje kaydı yok.';tr.appendChild(td);body.appendChild(tr)}else{filtered.forEach(x=>{const tr=document.createElement('tr');[x.program,x.okul,x.yil,x.proje,x.koordinator,x.durum].forEach(v=>cell(tr,v));body.appendChild(tr)})}}
-['q','program','year'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));$('pdf').addEventListener('click',()=>window.print());
-$('csvDosya').addEventListener('change', async function () {
-  const dosya = this.files[0];
-  if (!dosya) return;
-
-  try {
-    const metin = await dosya.text();
-    const yeniProjeler = csvProjeleriniOku(metin);
-
-    projeler = yeniProjeler;
-filtreleriGuncelle();
-
-    $('q').value = "";
-    $('program').value = "";
-    $('year').value = "";
-
-    render();
-otomatikCsvYukle();
-
-    alert(yeniProjeler.length + " proje kaydı yüklendi.");
-  } catch (hata) {
-    alert("CSV okunamadı: " + hata.message);
-  }
-});
-render();
-otomatikCsvYukle();
-</script>
+'use strict';
+const DEFINITIONS=[
+{id:'Bilim Söyleşileri',title:'TÜBİTAK Bilim Söyleşileri',kind:'application'},
+{id:'2204 A',title:'TÜBİTAK 2204 A',kind:'counts'},
+{id:'2204 B',title:'TÜBİTAK 2204 B',kind:'counts'},
+{id:'4004',title:'TÜBİTAK 4004',kind:'application'},
+{id:'4005',title:'TÜBİTAK 4005',kind:'application'},
+{id:'4006',title:'TÜBİTAK 4006',kind:'application'},
+{id:'4008',title:'TÜBİTAK 4008',kind:'application'},
+{id:'4009',title:'TÜBİTAK 4009',kind:'application'},
+{id:'STEM',title:'STEM',kind:'stem'},
+{id:'eTwinning',title:'eTwinning',kind:'etwinning'},
+{id:'Erasmus',title:'Erasmus',kind:'erasmus'}];
+const COLS={application:[['Okul','Okul/Kurum Adı'],['Basvuru','Başvuru Durumu'],['Sonuc','Sonuç']],counts:[['Okul','Okul/Kurum Adı'],['Basvurulan','Başvurulan Proje Sayısı'],['YariFinal','Yarı Finale Çıkan'],['Final','Finale Çıkan']],stem:[['Okul','Okul/Kurum Adı'],['Etiket','Alınan Etiket'],['Gecerlilik','Etiket Son Geçerlilik Tarihi']],etwinning:[['Okul','Okul/Kurum Adı'],['Link','Proje Linki'],['UlusalEtiket','Ulusal Kalite Etiketi'],['AvrupaEtiket','Avrupa Kalite Etiketi']],erasmus:[['Okul','Okul/Kurum Adı'],['Kategori','Proje Kategorisi'],['ProjeAdi','Proje Adı']]};
+const HEADERS=['Program','Yil','Okul','Basvuru','Sonuc','Basvurulan','YariFinal','Final','Etiket','Gecerlilik','Link','UlusalEtiket','AvrupaEtiket','Kategori','ProjeAdi'];
+const $=id=>document.getElementById(id);let data=[];let printId=null;
+function parseCSV(src){src=src.replace(/^\uFEFF/,'');let out=[],row=[],v='',quoted=false;for(let i=0;i<src.length;i++){let c=src[i];if(c==='"'){if(quoted&&src[i+1]==='"'){v+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!quoted){row.push(v);if(row.some(x=>x.trim()))out.push(row);row=[];v='';if(c==='\r'&&src[i+1]==='\n')i++}else v+=c}if(quoted)throw Error('CSV tırnak işareti kapanmamış');row.push(v);if(row.some(x=>x.trim()))out.push(row);return out}
+function normalize(rows){if(!rows.length)return[];let header=rows[0].map(x=>String(x).trim());for(let col of ['Program','Okul'])if(!header.includes(col))throw Error('Eksik sütun: '+col);let results=rows.slice(1).filter(r=>r.some(x=>String(x??'').trim())).map(r=>{let o={};header.forEach((h,i)=>o[h]=String(r[i]??'').trim());return o});for(const r of results){let d=DEFINITIONS.find(x=>x.id.toLocaleLowerCase('tr')===(r.Program||'').toLocaleLowerCase('tr'));if(!d)throw Error('Bilinmeyen program: '+r.Program);if(d.kind==='counts'){for(let k of ['Basvurulan','YariFinal','Final']){let v=r[k]||'0';if(!/^\d+$/.test(v))throw Error(d.title+' için '+k+' sıfır veya pozitif tam sayı olmalı');r[k]=v}}}return results}
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function filters(){let selected=$('yearFilter').value;const years=[...new Set(data.map(r=>r.Yil).filter(Boolean))].sort().reverse();$('yearFilter').replaceChildren(new Option('Tüm yıllar',''),...years.map(y=>new Option(y,y)));$('yearFilter').value=years.includes(selected)?selected:''}
+function render(){const q=$('search').value.trim().toLocaleLowerCase('tr'),p=$('programFilter').value,y=$('yearFilter').value;const filtered=data.filter(r=>(!p||r.Program===p)&&(!y||r.Yil===y)&&(!q||Object.values(r).join(' ').toLocaleLowerCase('tr').includes(q)));$('total').textContent=data.length;$('schools').textContent=new Set(data.map(r=>r.Okul).filter(Boolean)).size;$('visible').textContent=filtered.length;const container=$('programs');container.replaceChildren();for(const def of DEFINITIONS){if(p&&p!==def.id)continue;const rows=filtered.filter(r=>r.Program===def.id);const sec=el('section',undefined,'program');sec.dataset.id=def.id;const head=el('div',undefined,'program-head'),left=el('div');left.append(el('h3',def.title),el('small',rows.length+' kayıt'));const right=el('div',undefined,'right');const btn=el('button','PDF indir');btn.type='button';btn.addEventListener('click',()=>printReport(def.id));right.append(btn);head.append(left,right);sec.append(head);const wrap=el('div',undefined,'tablewrap'),table=el('table'),thead=el('thead'),tr=el('tr');const columns=COLS[def.kind];for(const [key,label] of columns)tr.append(el('th',label));thead.append(tr);table.append(thead);const tbody=el('tbody');for(const r of rows){const t=el('tr');if((def.kind==='application'&&r.Basvuru==='Başvurulmadı')||(def.kind==='counts'&&Number(r.Basvurulan)===0))t.className='noapply';for(const [key] of columns){const td=el('td');let val=r[key]||((def.kind==='counts')?'0':'');if(def.kind==='application'&&r.Basvuru==='Başvurulmadı'&&key==='Sonuc')val='Başvurulmadı';if(key==='Link'&&/^https:\/\//i.test(val)){const a=el('a','Projeyi aç');a.href=val;a.target='_blank';a.rel='noopener noreferrer';td.append(a)}else td.textContent=val;t.append(td)}tbody.append(t)}table.append(tbody);wrap.append(table);sec.append(wrap);if(!rows.length)sec.append(el('div','Bu program için görüntülenecek kayıt bulunmuyor.','empty'));container.append(sec)} }
+function printReport(id){printId=id;document.querySelectorAll('.program').forEach(x=>x.classList.toggle('print-target',!id||x.dataset.id===id));window.print();setTimeout(()=>{printId=null;document.querySelectorAll('.program').forEach(x=>x.classList.remove('print-target'))},500)}
+function apply(rows,source){data=normalize(rows);filters();render();$('status').textContent=source+': '+data.length+' kayıt yüklendi.'}
+async function autoLoad(){try{if(location.protocol==='file:'){$('status').textContent='Yerel önizleme: CSV veya Excel dosyası seçebilirsiniz.';return}const r=await fetch('./projeler.csv',{cache:'no-store'});if(!r.ok)throw Error('projeler.csv bulunamadı ('+r.status+')');apply(parseCSV(await r.text()),'Yayımlanmış CSV')}catch(e){$('status').textContent='Veri yüklenemedi: '+e.message}}
+$('file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{let rows;if(/\.csv$/i.test(f.name)){rows=parseCSV(await f.text())}else if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX){$('status').textContent='Excel okuyucu yükleniyor...';await loadXLSX()}const bytes=await f.arrayBuffer();const book=XLSX.read(bytes,{type:'array'});rows=XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]],{header:1,defval:''})}else throw Error('CSV veya Excel dosyası seçin');apply(rows,'Yerel önizleme');}catch(err){$('status').textContent='Dosya hatası: '+err.message}});
+function loadXLSX(){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=resolve;s.onerror=()=>reject(Error('Excel okuyucu indirilemedi; CSV kullanın'));document.head.append(s)})}
+$('template').addEventListener('click',()=>{const sample=[HEADERS,...DEFINITIONS.map(d=>[d.id,'2026','Örnek Okul',...(Array(HEADERS.length-3).fill(''))])];const csv='\uFEFF'+sample.map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='projeler-sablon.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('allPdf').addEventListener('click',()=>printReport(null));$('reset').addEventListener('click',()=>{$('search').value='';$('programFilter').value='';$('yearFilter').value='';render()});for(const id of ['search','programFilter','yearFilter'])$(id).addEventListener(id==='search'?'input':'change',render);for(const d of DEFINITIONS)$('programFilter').append(new Option(d.title,d.id));$('copyrightYear').textContent=new Date().getFullYear();render();autoLoad();
+</script></body></html>
