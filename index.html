@@ -73,6 +73,28 @@ function printReport(id){
  window.print();
 }
 function apply(rows,source){data=normalize(rows);filters();render();$('status').textContent=source+': '+data.length+' kayıt yüklendi.'}
-async function autoLoad(){try{if(location.protocol==='file:'){$('status').textContent='Yerel önizleme: CSV veya Excel dosyası seçebilirsiniz.';return}const r=await fetch('./projeler.csv',{cache:'no-store'});if(!r.ok)throw Error('projeler.csv bulunamadı ('+r.status+')');apply(parseCSV(await r.text()),'Yayımlanmış CSV')}catch(e){$('status').textContent='Veri yüklenemedi: '+e.message}}
+const GOOGLE_SHEETS_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSWFawTu7KseABBMvFoK6Romn0xM2YcAFDL4EgQbJqZw58dE6X9GqRh9p3YOzdPdgqHV2V58maFusTo/pub?gid=0&single=true&output=csv';
+async function autoLoad(){
+  if(location.protocol==='file:'){
+    $('status').textContent='Yerel dosya önizlemesi: güncel verileri görmek için GitHub Pages sitesini açın.';
+    return;
+  }
+  try{
+    const response=await fetch(GOOGLE_SHEETS_CSV,{cache:'no-store',redirect:'follow'});
+    if(!response.ok)throw new Error('Google Sheets HTTP '+response.status);
+    const text=await response.text();
+    apply(parseCSV(text),'Google Sheets canlı yayın');
+  }catch(error){
+    console.warn('Google Sheets bağlantısı okunamadı:',error);
+    try{
+      const backup=await fetch('./projeler.csv',{cache:'no-store'});
+      if(!backup.ok)throw new Error('Yedek CSV bulunamadı');
+      apply(parseCSV(await backup.text()),'GitHub CSV yedeği');
+      $('status').textContent='Google Sheets otomatik bağlantısı kullanılamadı. GitHub üzerindeki son CSV yedeği gösteriliyor; güncel olmayabilir.';
+    }catch(fallbackError){
+      $('status').textContent='Proje verileri yüklenemedi. Google Sheets bağlantısı tarayıcı tarafından engellenmiş olabilir.';
+    }
+  }
+}
 $('allPdf').addEventListener('click',()=>printReport(null));$('reset').addEventListener('click',()=>{$('search').value='';$('programFilter').value='';$('yearFilter').value='';render()});for(const id of ['search','programFilter','yearFilter'])$(id).addEventListener(id==='search'?'input':'change',render);for(const d of DEFINITIONS)$('programFilter').append(new Option(d.title,d.id));$('copyrightYear').textContent=new Date().getFullYear();render();autoLoad();
 </script></body></html>
