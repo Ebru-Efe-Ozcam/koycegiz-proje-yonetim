@@ -14,12 +14,21 @@
  #printSheet th,#printSheet td{padding:6px;border-bottom:1px solid #ddd;text-align:left;overflow-wrap:anywhere}
  #printSheet tr{break-inside:avoid}
  #printSheet section{margin-bottom:7mm}
- #printSheet .print-foot{font-size:9pt;margin-top:7mm}
+ #printSheet .print-foot{font-size:9pt;margin-top:7mm}#printSheet .school-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#printSheet .school-metric{padding:8px}#printSheet .school-metric strong{font-size:16pt}#printSheet .trend-row{display:grid;grid-template-columns:60px 1fr 30px;gap:8px;margin:6px 0}#printSheet .trend-track{background:#e8eef3;height:15px}#printSheet .trend-fill{background:#147d92;height:100%}#printSheet .school-block{margin:8mm 0}
 }
+
+.school-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.school-metric{border:1px solid #e2eaf2;background:#f8fbfd;border-radius:10px;padding:15px}.school-metric strong{display:block;font-size:24px;color:#146d85;margin-top:6px}.school-metric span{font-size:12px;color:#53687e}.school-block{margin-top:18px}.school-block h3{margin-bottom:9px}.trend-row{display:grid;grid-template-columns:65px 1fr 40px;gap:12px;align-items:center;margin:10px 0}.trend-track{background:#eaf0f5;border-radius:7px;height:19px;overflow:hidden}.trend-fill{background:#147d92;height:100%;min-width:0;border-radius:7px}.school-note{color:#607388;font-size:13px;margin:10px 0}.school-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.school-controls .field{flex:1;min-width:180px}
 </style></head><body>
 <header><div class="wrap"><div><h1>Köyceğiz İlçe Millî Eğitim Müdürlüğü</h1><p>Ulusal ve Uluslararası Projeler Bilgilendirme Platformu</p></div></div></header>
 <main class="wrap main"><section class="cards" aria-label="Genel istatistikler"><div class="card"><span>Toplam kayıt</span><strong id="total">0</strong></div><div class="card"><span>Kurum sayısı</span><strong id="schools">0</strong></div><div class="card"><span>Program sayısı</span><strong>11</strong></div><div class="card"><span>Görüntülenen kayıt</span><strong id="visible">0</strong></div></section>
 <section class="panel"><h2>Proje ve program kayıtları</h2><p class="muted">Programlara göre okul başvuruları, proje sayıları, etiketler ve sonuçlar. Her programın raporu ayrı ayrı PDF olarak kaydedilebilir.</p><div class="toolbar"><div class="field"><label for="search">Okul veya proje ara</label><input id="search" placeholder="Okul, proje, kategori..."></div><div class="field"><label for="programFilter">Program</label><select id="programFilter"><option value="">Tüm programlar</option></select></div><div class="field"><label for="yearFilter">Yıl</label><select id="yearFilter"><option value="">Tüm yıllar</option></select></div><button id="reset" class="secondary">Filtreleri temizle</button><button id="allPdf" class="secondary">Tüm raporu PDF olarak kaydet</button></div><div id="status" role="status">Yayımlanmış veriler kontrol ediliyor...</div><div id="programs"></div></section>
+
+<section class="panel" id="schoolPanel">
+<h2>Okul Proje Karnesi ve Yıllık Gelişim Raporu</h2>
+<p class="muted">Okul ve yıl seçerek yıllık proje karnesini, okulun tüm yıllardaki kayıtlarından oluşan gelişim raporunu görüntüleyebilir ve ayrı PDF olarak kaydedebilirsiniz.</p>
+<div class="school-controls"><div class="field"><label for="schoolSelect">Okul / Kurum</label><select id="schoolSelect"><option value="">Okul seçin</option></select></div><div class="field"><label for="schoolYear">Karne yılı</label><select id="schoolYear"><option value="">Yıl seçin</option></select></div></div>
+<div id="schoolResults" aria-live="polite"><p class="school-note">Karnesini görmek istediğiniz okulu seçin.</p></div>
+</section>
 </main>
 <div id="printSheet" aria-hidden="true"></div><footer>Bu platform Ebru EFE ÖZÇAM tarafından hazırlanmıştır. Tüm hakları saklıdır. © <span id="copyrightYear"></span><br>Kamusal bilgilendirme amacıyla hazırlanmıştır, ticari değildir.</footer>
 <script>
@@ -72,7 +81,72 @@ function printReport(id){
  sheet.append(el('p','Bu platform Ebru EFE ÖZÇAM tarafından hazırlanmıştır. Tüm hakları saklıdır.','print-foot'));
  window.print();
 }
-function apply(rows,source){data=normalize(rows);filters();render();$('status').textContent=source+': '+data.length+' kayıt yüklendi.'}
+
+function schoolRows(){const name=$('schoolSelect').value;return name?data.filter(r=>r.Okul===name):[]}
+function countProjects(rows){return rows.reduce((n,r)=>n+(r.Program==='2204 A'||r.Program==='2204 B'?(Number(r.Basvurulan)||0):1),0)}
+function updateSchoolOptions(){
+ const current=$('schoolSelect').value;
+ const names=[...new Set(data.map(r=>r.Okul).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+ $('schoolSelect').replaceChildren(new Option('Okul seçin',''),...names.map(n=>new Option(n,n)));
+ $('schoolSelect').value=names.includes(current)?current:'';
+ updateSchoolYears();
+}
+function updateSchoolYears(){
+ const old=$('schoolYear').value;
+ const years=[...new Set(schoolRows().map(r=>r.Yil).filter(Boolean))].sort().reverse();
+ $('schoolYear').replaceChildren(new Option('Yıl seçin',''),...years.map(y=>new Option(y,y)));
+ $('schoolYear').value=years.includes(old)?old:(years[0]||'');
+}
+function schoolTable(rows,columns){
+ const table=el('table'),thead=el('thead'),head=el('tr');
+ for(const c of columns)head.append(el('th',c[1]));thead.append(head);table.append(thead);
+ const tbody=el('tbody');for(const r of rows){const tr=el('tr');for(const [key] of columns){
+ let value=r[key]||'';
+ if((key==='YariFinal'||key==='Final')&&value==='')value='Henüz açıklanmadı';
+ if(key==='Sonuc'&&r.Basvuru==='Başvurulmadı')value='Başvurulmadı';
+ tr.append(el('td',value));}tbody.append(tr)}table.append(tbody);return table;
+}
+function schoolReportNode(mode){
+ const school=$('schoolSelect').value,year=$('schoolYear').value;
+ if(!school)return null;
+ const all=schoolRows(),annual=all.filter(r=>r.Yil===year);
+ const root=el('div');
+ const summary=el('div',undefined,'school-summary');
+ function metric(label,value){const d=el('div',undefined,'school-metric');d.append(el('span',label),el('strong',String(value)));summary.append(d)}
+ if(mode==='annual'){
+ root.append(el('h3',school+' | '+year+' Okul Proje Karnesi'));
+ metric('Program kaydı',annual.length);
+ metric('Başvuru yapılan program',new Set(annual.filter(r=>r.Basvuru==='Başvuruldu'||(r.Program==='2204 A'||r.Program==='2204 B')&&Number(r.Basvurulan)>0).map(r=>r.Program)).size);
+ metric('2204 A/B başvurulan proje',annual.filter(r=>r.Program==='2204 A'||r.Program==='2204 B').reduce((n,r)=>n+(Number(r.Basvurulan)||0),0));
+ metric('STEM/eTwinning kayıtları',annual.filter(r=>r.Program==='STEM'||r.Program==='eTwinning').length);
+ root.append(summary);
+ const groups=DEFINITIONS.filter(d=>annual.some(r=>r.Program===d.id));
+ for(const d of groups){const block=el('div',undefined,'school-block');block.append(el('h3',d.title),schoolTable(annual.filter(r=>r.Program===d.id),COLS[d.kind]));root.append(block)}
+ if(!annual.length)root.append(el('p','Bu yıl için kayıt bulunmuyor.','school-note'));
+ }else{
+ root.append(el('h3',school+' | Yıllara Göre Gelişim'));
+ const years=[...new Set(all.map(r=>r.Yil).filter(Boolean))].sort();
+ const counts=years.map(y=>({year:y,rows:all.filter(r=>r.Yil===y)}));
+ const max=Math.max(1,...counts.map(x=>x.rows.length));
+ const chart=el('div',undefined,'school-block');chart.append(el('h3','Yıllara göre program kayıtları'));
+ for(const c of counts){const row=el('div',undefined,'trend-row');row.append(el('span',c.year));const track=el('div',undefined,'trend-track'),fill=el('div',undefined,'trend-fill');fill.style.width=(100*c.rows.length/max)+'%';track.append(fill);row.append(track,el('strong',String(c.rows.length)));chart.append(row)}root.append(chart);
+ const trend=el('div',undefined,'school-block');trend.append(el('h3','Yıllık karşılaştırma'));
+ const table=el('table'),thead=el('thead'),hr=el('tr');for(const t of ['Yıl','Program kaydı','2204 A/B başvurulan proje','Önceki yıla göre'])hr.append(el('th',t));thead.append(hr);table.append(thead);
+ const tbody=el('tbody');counts.forEach((c,i)=>{const tr=el('tr'),prev=i?counts[i-1].rows.length:null,delta=prev===null?'İlk kayıt yılı':(c.rows.length-prev>0?'+':'')+(c.rows.length-prev);for(const v of [c.year,c.rows.length,c.rows.filter(r=>r.Program==='2204 A'||r.Program==='2204 B').reduce((n,r)=>n+(Number(r.Basvurulan)||0),0),delta])tr.append(el('td',String(v)));tbody.append(tr)});table.append(tbody);trend.append(table);root.append(trend);
+ root.append(el('p','Karşılaştırma kayıt sayıları üzerinden yapılmıştır. Farklı programların başvuru ve proje sayıları aynı başarı ölçüsü olarak değerlendirilmemelidir.','school-note'));
+ }
+ return root;
+}
+function renderSchool(){const target=$('schoolResults');target.replaceChildren();if(!$('schoolSelect').value){target.append(el('p','Karnesini görmek istediğiniz okulu seçin.','school-note'));return}
+ for(const [mode,title] of [['annual','Yıllık Okul / Proje Karnesi'],['growth','Okul Yıllık Gelişim Raporu']]){
+ const block=el('section',undefined,'school-block');const row=el('div',undefined,'program-head');row.append(el('h3',title));const btn=el('button','PDF olarak kaydet');btn.addEventListener('click',()=>printSchool(mode));row.append(btn);block.append(row,schoolReportNode(mode));target.append(block)
+ }
+}
+function printSchool(mode){const content=schoolReportNode(mode);if(!content)return;const sheet=$('printSheet');sheet.replaceChildren();sheet.append(el('h1','Köyceğiz İlçe Millî Eğitim Müdürlüğü'),el('p','Ulusal ve Uluslararası Projeler Bilgilendirme Platformu'),content,el('p','Bu platform Ebru EFE ÖZÇAM tarafından hazırlanmıştır. Tüm hakları saklıdır.','print-foot'));window.print()}
+$('schoolSelect').addEventListener('change',()=>{updateSchoolYears();renderSchool()});
+$('schoolYear').addEventListener('change',renderSchool);
+
+function apply(rows,source){data=normalize(rows);filters();render();updateSchoolOptions();renderSchool();$('status').textContent=source+': '+data.length+' kayıt yüklendi.'}
 const GOOGLE_SHEETS_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSWFawTu7KseABBMvFoK6Romn0xM2YcAFDL4EgQbJqZw58dE6X9GqRh9p3YOzdPdgqHV2V58maFusTo/pub?gid=0&single=true&output=csv';
 async function autoLoad(){
   if(location.protocol==='file:'){
